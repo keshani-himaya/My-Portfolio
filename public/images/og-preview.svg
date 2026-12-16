@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FFFFFF" />
+  <rect x="48" y="48" width="1104" height="534" rx="32" fill="#FAF8FD" stroke="#E6DDF2" stroke-width="3" />
+  <rect x="48" y="48" width="1104" height="12" rx="6" fill="#35006F" />
+  <circle cx="1020" cy="220" r="140" fill="#F4ECFC" />
+  <circle cx="1020" cy="220" r="88" stroke="#F000D8" stroke-opacity="0.45" stroke-width="4" />
+  <rect x="104" y="136" width="140" height="10" rx="5" fill="#F000D8" />
+  <text x="104" y="230" fill="#35006F" font-family="Georgia, serif" font-size="56" font-weight="600">Keshani Himaya</text>
+  <text x="104" y="294" fill="#524B63" font-family="Arial, sans-serif" font-size="28" font-weight="500">BICT (Hons) Undergraduate — University of Vavuniya</text>
+  <rect x="104" y="366" width="240" height="56" rx="14" fill="#35006F" />
+  <text x="224" y="402" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" font-weight="600">Explore Portfolio</text>
+  <text x="104" y="510" fill="#524B63" font-family="Arial, sans-serif" font-size="20">About  •  Education  •  Skills  •  Projects  •  Experience  •  CV  •  Contact</text>
+</svg>

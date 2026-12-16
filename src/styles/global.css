@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #35006f;
+  --primary-dark: #24004d;
+  --lilac: #b8a2c8;
+  --accent: #f000d8;
+  --ink: #3d3150;
+  --paper: #e2d5ee;
+  --wash: rgba(206, 186, 226, 0.5);
+  --veil: rgba(172, 142, 200, 0.24);
+  --border: rgba(53, 0, 111, 0.18);
+  --card: #fbf7fe;
+  --dusk-top: #ece1f5;
+  --dusk-mid: #d7c4e7;
+  --dusk-low: #ccb5de;
+  --glow-primary: rgba(78, 20, 145, 0.28);
+  --glow-accent: rgba(240, 0, 216, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Single source of truth for anchor landings: the sticky header plus a gap.
+       SectionWrapper must not add scroll-mt on top of this. */
+    scroll-padding-top: 6rem;
+    /* Keep the gutter reserved so locking scroll for the mobile menu cannot
+       shift the page and skew an in-flight anchor jump. */
+    scrollbar-gutter: stable;
+    font-family: 'Manrope', system-ui, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  body {
+    min-height: 100%;
+    color: var(--ink);
+    background-color: transparent;
+    /* Clip, not hidden: keeps the floating sticky nav working while blocking
+       any decorative shape from creating a sideways scrollbar. */
+    overflow-x: clip;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Dusk wash: layered violet gradients replace the near-white page. It sits on a
+     decorative layer so type contrast is never affected. */
+  body::before {
+    content: '';
+    position: fixed;
+    z-index: 0;
+    inset: -8%;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 95% 60% at 50% -14%, rgba(53, 0, 111, 0.32), transparent 70%),
+      radial-gradient(circle at 3% 5%, rgba(53, 0, 111, 0.22), transparent 34%),
+      radial-gradient(circle at 98% 4%, rgba(240, 0, 216, 0.16), transparent 30%),
+      radial-gradient(circle at 50% 108%, rgba(53, 0, 111, 0.2), transparent 62%),
+      linear-gradient(
+        170deg,
+        var(--dusk-top) 0%,
+        var(--dusk-mid) 42%,
+        var(--dusk-low) 68%,
+        var(--dusk-top) 100%
+      );
+  }
+
+  /* Two slow glow pools add depth. Transform-only, so they stay on the compositor. */
+  body::after {
+    content: '';
+    position: fixed;
+    z-index: 0;
+    inset: -12%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 22% 26%, var(--glow-primary), transparent 38%),
+      radial-gradient(circle at 78% 70%, var(--glow-accent), transparent 36%);
+    will-change: transform;
+  }
+
+  ::selection {
+    background-color: rgba(53, 0, 111, 0.92);
+    color: #ffffff;
+  }
+
+  @supports (scrollbar-color: auto) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(53, 0, 111, 0.45) transparent;
+    }
+  }
+
+  h1,
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  h3,
+  h4 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  /* Dark panels need a light ring; the plum outline would disappear on ink. */
+  .dark-surface :focus-visible {
+    outline-color: #efd9ff;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto w-full max-w-[96rem] px-4 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 7vw, 5.4rem);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+  }
+
+  .section-title {
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+    line-height: 1.14;
+  }
+
+  .prose-copy {
+    font-size: clamp(1.0625rem, 1.15vw, 1.15rem);
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .surface-card {
+    border-radius: 1.5rem;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    box-shadow: 0 18px 44px -30px rgba(38, 0, 82, 0.62);
+  }
+
+  /* Shared interactive treatment: lift, magenta hairline border, soft outer glow. */
+  .card-glow {
+    transition:
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms ease,
+      box-shadow 350ms ease;
+  }
+
+  .card-glow:hover {
+    border-color: rgba(240, 0, 216, 0.34);
+    box-shadow:
+      0 28px 56px -32px rgba(38, 0, 82, 0.7),
+      0 0 32px -16px rgba(240, 0, 216, 0.38);
+  }
+
+  /* Cursor-tracking highlight. --spot-x / --spot-y are set from useSpotlight. */
+  .spotlight-card {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      320px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgba(240, 0, 216, 0.16),
+      rgba(53, 0, 111, 0.08) 45%,
+      transparent 72%
+    );
+    transition: opacity 320ms ease;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Animated hairline ring for interactive bento cards. Inset 0 keeps the ring
+     inside the card's overflow clipping so it stays visible. */
+  .sheen-border::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: conic-gradient(
+      from var(--sheen-angle, 0deg),
+      transparent 0deg,
+      rgba(240, 0, 216, 0.7) 52deg,
+      rgba(196, 172, 220, 0.85) 104deg,
+      transparent 184deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 380ms ease;
+  }
+
+  .sheen-border:hover::after,
+  .sheen-border:focus-within::after {
+    opacity: 1;
+    animation: sheen-spin 4.2s linear infinite;
+  }
+
+  /* Fine dotted field used inside the bento graphics. */
+  .dot-field {
+    background-image: radial-gradient(rgba(53, 0, 111, 0.16) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Boot screen (see Preloader.jsx). It reuses the dusk wash so the hand-off
+     reads as one continuous surface rather than a separate screen. */
+  .preloader-surface {
+    background:
+      linear-gradient(0deg, rgba(43, 8, 84, 0.14), rgba(43, 8, 84, 0.14)),
+      radial-gradient(ellipse 92% 62% at 50% -12%, rgba(53, 0, 111, 0.34), transparent 70%),
+      radial-gradient(circle at 84% 88%, rgba(240, 0, 216, 0.16), transparent 36%),
+      linear-gradient(
+        170deg,
+        var(--dusk-top) 0%,
+        var(--dusk-mid) 46%,
+        var(--dusk-low) 76%,
+        var(--dusk-top) 100%
+      );
+  }
+
+  /* Highlight that sweeps across the filled part of the progress hairline. */
+  .preloader-sheen {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    transform: translateX(-160%);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    right: 0.15rem;
+    bottom: 0.2rem;
+    left: 0.15rem;
+    height: 1px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:not([aria-current='true']):hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-soft {
+    animation: float-soft 9s ease-in-out infinite;
+  }
+
+  .node-drift {
+    animation: node-drift 11s ease-in-out infinite;
+  }
+}
+
+@property --sheen-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes sheen-spin {
+  to {
+    --sheen-angle: 360deg;
+  }
+}
+
+@keyframes node-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preloader-sheen {
+    animation: preloader-sheen 0.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .preloader-orbit {
+    animation: preloader-orbit 14s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  body::before {
+    animation: ambient-drift 38s ease-in-out infinite alternate;
+  }
+
+  body::after {
+    animation: glow-drift 24s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-1.4%, 1%, 0) scale(1.03);
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(-1.5%, 1%, 0) scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(2%, -3%, 0) scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-sheen {
+  from {
+    transform: translateX(-160%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes preloader-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-base,
+  .card-glow {
+    transform: none;
+  }
+
+  .sheen-border:hover::after,
+  .sheen-border:focus-within::after {
+    animation: none;
+  }
+
+  body::after {
+    opacity: 0.75;
+  }
+}
