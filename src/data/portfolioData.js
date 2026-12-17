@@ -80,7 +80,7 @@ export const profileData = {
 
   cv: {
     isPending: false,
-    fileUrl: 'documents/Keshani_Himaya_CV.pdf',
+    fileUrl: 'https://drive.google.com/file/d/1aNtZp-thO8aKiEwAHjCqzzo4hp2LGKbH/view?usp=sharing',
     downloadName: 'Keshani_Himaya_CV.pdf',
     lastUpdated: 'December 2026',
 
