@@ -168,17 +168,7 @@ export default function ContactSection() {
             icon={Github}
             isPlaceholder={contact.isPlaceholderGitHub}
           />
-          {contact.otherPlatform?.url ? (
-            <ProfileTile
-              href={contact.otherPlatform.url}
-              label={contact.otherPlatform.label}
-              detail="Additional professional portfolio"
-              icon={Globe}
-            />
-          ): (
-           
-          )
-          }
+         
         </div>
       </div>
     </SectionWrapper>
