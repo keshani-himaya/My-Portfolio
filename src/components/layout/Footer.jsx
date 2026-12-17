@@ -81,7 +81,7 @@ export default function Footer() {
           <p>
             © {currentYear} {profileData.fullName}
           </p>
-          <p>TICT2252 – System Analysis &amp; Design</p>
+          <p></p>
         </div>
       </div>
     </footer>
