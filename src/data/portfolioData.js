@@ -74,7 +74,7 @@ export const profileData = {
   ],
 
   portrait: {
-    src: '/images/profile.jpeg',
+    src: '../images/profile.jpeg',
     alt: 'Professional portrait of Keshani Himaya',
   },
 
