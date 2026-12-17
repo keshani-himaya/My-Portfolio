@@ -58,8 +58,8 @@ export default function CvModal({ isOpen, onClose }) {
         </div>
 
         <div className="h-[62vh] w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
-          <iframe
-            src={cv.fileUrl}
+          <img
+            src={cv.fileUrl_img}
             title="Curriculum Vitae PDF Preview"
             className="h-full w-full"
           />
