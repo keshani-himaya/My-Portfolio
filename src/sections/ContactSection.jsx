@@ -175,7 +175,10 @@ export default function ContactSection() {
               detail="Additional professional portfolio"
               icon={Globe}
             />
-          ) }
+          ): (
+           
+          )
+          }
         </div>
       </div>
     </SectionWrapper>
