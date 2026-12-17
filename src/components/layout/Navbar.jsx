@@ -168,7 +168,7 @@ export default function Navbar() {
         >
           <a href="#home" className="flex min-w-0 items-center gap-2.5 pl-1">
             <img
-              src="/images/brand/monogram.png"
+              src="images/brand/monogram.png"
               alt=""
               width="200"
               height="168"
