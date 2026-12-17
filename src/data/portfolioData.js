@@ -47,7 +47,7 @@ export const profileData = {
   ],
 
   secondaryPortrait: {
-    src: '/images/avatar.png',
+    src: 'images/avatar.png',
     alt: 'Illustrated avatar of Keshani Himaya working on a laptop',
   },
 
@@ -74,7 +74,7 @@ export const profileData = {
   ],
 
   portrait: {
-    src: '../images/profile.jpeg',
+    src: 'images/profile.jpeg',
     alt: 'Professional portrait of Keshani Himaya',
   },
 
@@ -152,7 +152,7 @@ export const educationData = [
    CERTIFICATIONS
 
    Verified Cisco Networking Academy badges stored in
-   public/images/certificates.
+   publicimages/certificates.
 ========================================= */
 
 export const certificatesData = [
@@ -160,19 +160,19 @@ export const certificatesData = [
     id: 'linux-unhatched',
     title: 'Linux Unhatched',
     issuer: 'Cisco Networking Academy',
-    image: '/images/certificates/linux-unhatched.png',
+    image: 'images/certificates/linux-unhatched.png',
   },
   {
     id: 'networking-basics',
     title: 'Networking Basics',
     issuer: 'Cisco Networking Academy',
-    image: '/images/certificates/networking-basics.png',
+    image: 'images/certificates/networking-basics.png',
   },
   {
     id: 'python-essentials-1',
     title: 'Python Essentials 1',
     issuer: 'Cisco Networking Academy',
-    image: '/images/certificates/python-essentials-1.png',
+    image: 'images/certificates/python-essentials-1.png',
   },
 ];
 
@@ -181,24 +181,24 @@ export const certificatesData = [
    TECHNICAL SKILLS
 
    Logo wall for the skills section. Marks live in
-   public/images/logos and keep their official brand colours.
+   publicimages/logos and keep their official brand colours.
 ========================================= */
 
 export const skillLogos = [
-  { id: 'figma', name: 'Figma', src: '/images/logos/figma.svg' },
-  { id: 'cplusplus', name: 'C++', src: '/images/logos/cplusplus.svg' },
-  { id: 'csharp', name: 'C#', src: '/images/logos/csharp.svg' },
-  { id: 'sql', name: 'SQL', src: '/images/logos/sql.svg' },
-  { id: 'html5', name: 'HTML', src: '/images/logos/html5.svg' },
-  { id: 'java', name: 'Java', src: '/images/logos/java.svg' },
-  { id: 'css3', name: 'CSS', src: '/images/logos/css3.svg' },
-  { id: 'git', name: 'Git', src: '/images/logos/git.svg' },
-  { id: 'python', name: 'Python', src: '/images/logos/python.svg' },
-  { id: 'linux', name: 'Linux', src: '/images/logos/linux.svg' },
-  { id: 'javascript', name: 'JavaScript', src: '/images/logos/javascript.svg' },
-  { id: 'tailwindcss', name: 'Tailwind CSS', src: '/images/logos/tailwindcss.svg' },
-  { id: 'vite', name: 'Vite', src: '/images/logos/vite.svg' },
-  { id: 'php', name: 'PHP', src: '/images/logos/php.svg' },
+  { id: 'figma', name: 'Figma', src: 'images/logos/figma.svg' },
+  { id: 'cplusplus', name: 'C++', src: 'images/logos/cplusplus.svg' },
+  { id: 'csharp', name: 'C#', src: 'images/logos/csharp.svg' },
+  { id: 'sql', name: 'SQL', src: 'images/logos/sql.svg' },
+  { id: 'html5', name: 'HTML', src: 'images/logos/html5.svg' },
+  { id: 'java', name: 'Java', src: 'images/logos/java.svg' },
+  { id: 'css3', name: 'CSS', src: 'images/logos/css3.svg' },
+  { id: 'git', name: 'Git', src: 'images/logos/git.svg' },
+  { id: 'python', name: 'Python', src: 'images/logos/python.svg' },
+  { id: 'linux', name: 'Linux', src: 'images/logos/linux.svg' },
+  { id: 'javascript', name: 'JavaScript', src: 'images/logos/javascript.svg' },
+  { id: 'tailwindcss', name: 'Tailwind CSS', src: 'images/logos/tailwindcss.svg' },
+  { id: 'vite', name: 'Vite', src: 'images/logos/vite.svg' },
+  { id: 'php', name: 'PHP', src: 'images/logos/php.svg' },
 ];
 
 
@@ -210,15 +210,15 @@ export const skillLogos = [
 ========================================= */
 
 export const toolLogos = {
-  React: '/images/logos/react.svg',
-  Vite: '/images/logos/vite.svg',
-  'Tailwind CSS': '/images/logos/tailwindcss.svg',
-  JavaScript: '/images/logos/javascript.svg',
-  'HTML/CSS': '/images/logos/html5.svg',
-  Figma: '/images/logos/figma.svg',
-  GSAP: '/images/logos/gsap.svg',
-  'Framer Motion': '/images/logos/framer-motion.svg',
-  'Three.js': '/images/logos/threejs.svg',
+  React: 'images/logos/react.svg',
+  Vite: 'images/logos/vite.svg',
+  'Tailwind CSS': 'images/logos/tailwindcss.svg',
+  JavaScript: 'images/logos/javascript.svg',
+  'HTML/CSS': 'images/logos/html5.svg',
+  Figma: 'images/logos/figma.svg',
+  GSAP: 'images/logos/gsap.svg',
+  'Framer Motion': 'images/logos/framer-motion.svg',
+  'Three.js': 'images/logos/threejs.svg',
 };
 
 
@@ -237,7 +237,7 @@ export const projectCategories = [
    PROJECTS
 
    Every card uses a real screenshot from the built
-   project, stored in public/images/projects.
+   project, stored in publicimages/projects.
 ========================================= */
 
 export const projectsData = [
@@ -247,7 +247,7 @@ export const projectsData = [
     category: 'Web App',
     timeframe: 'Personal project',
 
-    image: '/images/projects/lunasphere.jpg',
+    image: 'images/projects/lunasphere.jpg',
     imageAlt:
       'LunaSphere hero with a 3D moon, moon information panel and moon phase selector',
 
@@ -280,7 +280,7 @@ export const projectsData = [
     category: 'Web App',
     timeframe: 'Personal project',
 
-    image: '/images/projects/netpulse.jpg',
+    image: 'images/projects/netpulse.jpg',
     imageAlt:
       'NetPulse dashboard with device statistics, traffic chart, security overview and activity feed',
 
@@ -313,7 +313,7 @@ export const projectsData = [
     category: 'UI/UX & SAD',
     timeframe: 'Design-led concept',
 
-    image: '/images/projects/waranazi.jpg',
+    image: 'images/projects/waranazi.jpg',
     imageAlt:
       'WARANAZI hero: oversized serif wordmark over a pearl necklace photographed in its box',
 
@@ -346,7 +346,7 @@ export const projectsData = [
     category: 'Web App',
     timeframe: 'In development',
 
-    image: '/images/projects/portfolio-site.jpg',
+    image: 'images/projects/portfolio-site.jpg',
     imageAlt:
       'Hero of the portfolio site: name, introduction and portrait on a lilac background',
 
