@@ -371,7 +371,7 @@ export const projectsData = [
       'Framer Motion',
     ],
 
-    githubUrl: '',
-    liveUrl: '',
+    githubUrl: 'https://github.com/keshani-himaya/My-Portfolio',
+    liveUrl: 'https://keshani-himaya.github.io/My-Portfolio',
   },
 ];
