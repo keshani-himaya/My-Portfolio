@@ -175,15 +175,7 @@ export default function ContactSection() {
               detail="Additional professional portfolio"
               icon={Globe}
             />
-          ) : (
-            <div className="flex items-start gap-3 rounded-2xl border border-dashed border-brand-border bg-brand-secondary/60 px-4 py-4 text-[13px] leading-relaxed text-brand-muted sm:text-sm">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
-              <span>
-                Only approved public profiles are linked — no home address, private
-                phone number or identity details.
-              </span>
-            </div>
-          )}
+          ) }
         </div>
       </div>
     </SectionWrapper>
